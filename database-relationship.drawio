@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="4a4tn5YpSrNl2qpG494-">
-    <mxGraphModel dx="2264" dy="841" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="2028" dy="701" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -91,13 +91,13 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="CfJaedD7Er24bu7XFDmW-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Claim Evidences" vertex="1">
-          <mxGeometry height="30" width="120" x="-100" y="1040" as="geometry" />
+          <mxGeometry height="30" width="120" x="-200" y="1040" as="geometry" />
         </mxCell>
         <mxCell id="CfJaedD7Er24bu7XFDmW-13" edge="1" parent="1" source="CfJaedD7Er24bu7XFDmW-5" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERzeroToMany;startArrow=ERmandOne;rounded=1;curved=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" target="CfJaedD7Er24bu7XFDmW-12" value="">
           <mxGeometry height="100" relative="1" width="100" as="geometry">
             <Array as="points">
-              <mxPoint x="110" y="1000" />
-              <mxPoint x="-40" y="1000" />
+              <mxPoint x="110" y="1000.03" />
+              <mxPoint x="-140" y="1000.03" />
             </Array>
             <mxPoint x="-40" y="970" as="sourcePoint" />
             <mxPoint x="190" y="1020" as="targetPoint" />
@@ -148,6 +148,9 @@
             <mxPoint x="500" y="1140" as="sourcePoint" />
             <mxPoint x="580" y="1190" as="targetPoint" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="B2OQkvncHoePfr2u_0gr-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#008a00;fontColor=#ffffff;strokeColor=#005700;" value="AI decides" vertex="1">
+          <mxGeometry height="70" width="70" x="-40" y="1010" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
