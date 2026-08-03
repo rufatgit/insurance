@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme { 
+  --color-bg: #FBF9F5;
+  --color-surface: #FFFFFF;
+  --color-primary: #0F3D3E;
+  --color-primary-light: #1C5C5D;
+  --color-ink: #1E293B;
+  --color-border: #DDE6E4;
+  --color-amber: #FEF3C7;
+  --color-amber-text: #92400E;
+  --color-green: #D1FAE5;
+  --color-green-text: #065F46;
+  --color-red: #FEE2E2;
+  --color-red-text: #991B1B;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
