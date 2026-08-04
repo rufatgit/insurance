@@ -8,6 +8,8 @@ from Backend.schemas import (
     ClaimEvidenceUpdate,
     ClaimEvidenceResponse,
 )
+from Backend.security import get_current_user, require_staff
+from Backend.models import User
 
 router = APIRouter(prefix="/claim-evidence", tags=["Claim Evidence"])
 
@@ -34,12 +36,17 @@ def create_claim_evidence(evidence: ClaimEvidenceCreate, db: Session = Depends(g
 
 @router.put("/{id}", response_model=ClaimEvidenceResponse)
 def update_claim_evidence(
-    id: int, evidence_update: ClaimEvidenceUpdate, db: Session = Depends(get_db)
+    id: int,
+    evidence_update: ClaimEvidenceUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     evidence = db.query(ClaimEvidence).filter(ClaimEvidence.id == id).first()
 
     if not evidence:
         raise HTTPException(status_code=404, detail="Claim evidence not found")
+
+    require_staff(current_user)
 
     update_data = evidence_update.model_dump(exclude_unset=True)
 
@@ -53,11 +60,17 @@ def update_claim_evidence(
 
 
 @router.delete("/{id}")
-def delete_claim_evidence(id: int, db: Session = Depends(get_db)):
+def delete_claim_evidence(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     evidence = db.query(ClaimEvidence).filter(ClaimEvidence.id == id).first()
 
     if not evidence:
         raise HTTPException(status_code=404, detail="Claim evidence not found")
+
+    require_staff(current_user)
 
     db.delete(evidence)
     db.commit()

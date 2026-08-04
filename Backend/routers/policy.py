@@ -4,6 +4,7 @@ from typing import List
 from Backend.database import get_db
 from Backend.models import Policy, User, Vehicle, InsuranceProduct
 from Backend.schemas import PolicyCreate, PolicyUpdate, PolicyResponse
+from Backend.security import get_current_user, require_owner_or_admin
 
 router = APIRouter(tags=["Policies"], prefix="/policies")
 
@@ -41,11 +42,18 @@ def create_policy(policy: PolicyCreate, db: Session = Depends(get_db)):
 
 
 @router.put("/{id}", response_model=PolicyResponse)
-def update_policy(id: int, policy_update: PolicyUpdate, db: Session = Depends(get_db)):
+def update_policy(
+    id: int,
+    policy_update: PolicyUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     policy = db.query(Policy).filter(Policy.id == id).first()
 
     if not policy:
         raise HTTPException(status_code=404, detail="Policy not found")
+
+    require_owner_or_admin(current_user, policy.customer_id)
 
     update_data = policy_update.model_dump(exclude_unset=True)
 
@@ -59,11 +67,17 @@ def update_policy(id: int, policy_update: PolicyUpdate, db: Session = Depends(ge
 
 
 @router.delete("/{id}")
-def delete_policy(id: int, db: Session = Depends(get_db)):
+def delete_policy(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     policy = db.query(Policy).filter(Policy.id == id).first()
 
     if not policy:
         raise HTTPException(status_code=404, detail="Policy not found")
+
+    require_owner_or_admin(current_user, policy.customer_id)
 
     db.delete(policy)
     db.commit()

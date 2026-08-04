@@ -4,6 +4,8 @@ from typing import List
 from Backend.database import get_db
 from Backend.models import InsuranceProduct
 from Backend.schemas import ProductCreate, ProductUpdate, ProductResponse
+from Backend.security import get_current_user
+from Backend.models import User
 
 router = APIRouter(tags=["Insurance Products"], prefix="/products")
 
@@ -26,7 +28,10 @@ def create_product(product: ProductCreate, db: Session = Depends(get_db)):
 
 @router.put("/{id}", response_model=ProductResponse)
 def update_product(
-    id: int, product_update: ProductUpdate, db: Session = Depends(get_db)
+    id: int,
+    product_update: ProductUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     product = db.query(InsuranceProduct).filter(InsuranceProduct.id == id).first()
 
@@ -45,7 +50,11 @@ def update_product(
 
 
 @router.delete("/{id}")
-def delete_product(id: int, db: Session = Depends(get_db)):
+def delete_product(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     product = db.query(InsuranceProduct).filter(InsuranceProduct.id == id).first()
 
     if not product:

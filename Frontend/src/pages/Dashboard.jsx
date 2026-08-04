@@ -4,6 +4,7 @@ import BentoCard from "../components/ui/BentoCard";
 import StatusBadge from "../components/ui/StatusBadge";
 import Navbar from "../components/layout/Navbar";
 import { apiGet } from "../lib/api";
+import { Link } from "react-router-dom";
 
 export default function Dashboard() {
   const [vehicles, setVehicles] = useState([]);
@@ -34,7 +35,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen">
-      <Navbar userEmail={localStorage.getItem("email") || ""} />
+      <Navbar />
 
       <main className="max-w-5xl mx-auto px-6 py-10">
         <h1 className="font-display text-3xl text-primary mb-8">
@@ -102,17 +103,19 @@ export default function Dashboard() {
         </div>
 
         {recentClaim && (
-          <BentoCard className="mt-6">
-            <div className="flex items-center justify-between mb-2">
-              <h2 className="font-medium text-sm uppercase tracking-wide text-ink/60">
-                Recent claim #{recentClaim.id}
-              </h2>
-              <StatusBadge status={recentClaim.status} />
-            </div>
-            <p className="text-sm text-ink/70">
-              {recentClaim.description || recentClaim.location}
-            </p>
-          </BentoCard>
+          <Link to={`/claims/${recentClaim.id}`}>
+            <BentoCard className="mt-6 hover:shadow-lg transition-shadow cursor-pointer">
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="font-medium text-sm uppercase tracking-wide text-ink/60">
+                  Recent claim #{recentClaim.id}
+                </h2>
+                <StatusBadge status={recentClaim.status} />
+              </div>
+              <p className="text-sm text-ink/70">
+                {recentClaim.description || recentClaim.location}
+              </p>
+            </BentoCard>
+          </Link>
         )}
       </main>
     </div>

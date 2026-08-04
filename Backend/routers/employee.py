@@ -5,6 +5,7 @@ from Backend.models import Employee, User, UserRole
 from Backend.schemas import EmployeeCreate, EmployeeResponse, EmployeeUpdate
 from typing import List
 from Backend.security import hash_password
+from Backend.security import get_current_user, require_staff
 
 router = APIRouter(prefix="/employees", tags=["Employees"])
 
@@ -39,12 +40,17 @@ def create_employee(employee: EmployeeCreate, db: Session = Depends(get_db)):
 
 @router.put("/{id}", response_model=EmployeeResponse)
 def update_employee(
-    id: int, employee_update: EmployeeUpdate, db: Session = Depends(get_db)
+    id: int,
+    employee_update: EmployeeUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     employee_data = db.query(Employee).filter(Employee.id == id).first()
 
     if not employee_data:
         raise HTTPException(status_code=404, detail="Employee not found")
+
+    require_staff(current_user)
 
     update_data = employee_update.model_dump(exclude_unset=True)
 
@@ -58,11 +64,16 @@ def update_employee(
 
 
 @router.delete("/{id}")
-def delete_employee(id: int, db: Session = Depends(get_db)):
+def delete_employee(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     employee_data = db.query(Employee).filter(Employee.id == id).first()
 
     if not employee_data:
         raise HTTPException(status_code=404, detail="Employee not found")
+    require_staff(current_user)
 
     db.delete(employee_data)
     db.commit()

@@ -5,6 +5,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 from Backend.database import get_db
+from fastapi import HTTPException, status as http_status
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
@@ -60,3 +61,25 @@ def get_current_user(
         )
 
     return user
+
+
+def require_owner_or_admin(current_user, owner_id: int):
+    from Backend.models import UserRole
+
+    if current_user.role == UserRole.ADMIN:
+        return
+    if current_user.id != owner_id:
+        raise HTTPException(
+            status_code=http_status.HTTP_403_FORBIDDEN,
+            detail="You don't have permission to modify this record",
+        )
+
+
+def require_staff(current_user):
+    from Backend.models import UserRole
+
+    if current_user.role not in (UserRole.EMPLOYEE, UserRole.ADMIN):
+        raise HTTPException(
+            status_code=http_status.HTTP_403_FORBIDDEN,
+            detail="Staff access required",
+        )

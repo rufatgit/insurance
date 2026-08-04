@@ -6,6 +6,7 @@ from Backend.models import User
 from Backend.schemas import UserCreate, UserResponse, UserUpdate
 from Backend.security import hash_password
 from typing import List
+from Backend.security import get_current_user, require_owner_or_admin
 
 router = APIRouter(tags=["Users"], prefix="/users")
 
@@ -32,11 +33,18 @@ def create_user(user: UserCreate, db: Session = Depends(get_db)):
 
 
 @router.put("/{id}", response_model=UserResponse)
-def update_user(id: int, user_update: UserUpdate, db: Session = Depends(get_db)):
+def update_user(
+    id: int,
+    user_update: UserUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     user_data = db.query(User).filter(User.id == id).first()
 
     if not user_data:
         raise HTTPException(status_code=404, detail="User not found")
+
+    require_owner_or_admin(current_user, user_data.id)
 
     update_data = user_update.model_dump(exclude_unset=True)
 
@@ -54,11 +62,16 @@ def update_user(id: int, user_update: UserUpdate, db: Session = Depends(get_db))
 
 
 @router.delete("/{id}")
-def delete_user(id: int, db: Session = Depends(get_db)):
+def delete_user(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     user = db.query(User).filter(User.id == id).first()
 
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
+    require_owner_or_admin(current_user, user.id)
 
     db.delete(user)
     db.commit()

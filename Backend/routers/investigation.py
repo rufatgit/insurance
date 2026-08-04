@@ -2,12 +2,13 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
 from Backend.database import get_db
-from Backend.models import Investigation, Claim, Employee
+from Backend.models import Investigation, Claim, Employee, User
 from Backend.schemas import (
     InvestigationCreate,
     InvestigationUpdate,
     InvestigationResponse,
 )
+from Backend.security import get_current_user, require_staff
 
 router = APIRouter(prefix="/investigations", tags=["Investigations"])
 
@@ -42,12 +43,17 @@ def create_investigation(
 
 @router.put("/{id}", response_model=InvestigationResponse)
 def update_investigation(
-    id: int, investigation_update: InvestigationUpdate, db: Session = Depends(get_db)
+    id: int,
+    investigation_update: InvestigationUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     investigation = db.query(Investigation).filter(Investigation.id == id).first()
 
     if not investigation:
         raise HTTPException(status_code=404, detail="Investigation not found")
+
+    require_staff(current_user)
 
     update_data = investigation_update.model_dump(exclude_unset=True)
 
@@ -61,11 +67,17 @@ def update_investigation(
 
 
 @router.delete("/{id}")
-def delete_investigation(id: int, db: Session = Depends(get_db)):
+def delete_investigation(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     investigation = db.query(Investigation).filter(Investigation.id == id).first()
 
     if not investigation:
         raise HTTPException(status_code=404, detail="Investigation not found")
+
+    require_staff(current_user)
 
     db.delete(investigation)
     db.commit()

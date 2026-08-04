@@ -4,6 +4,7 @@ from typing import List
 from Backend.database import get_db
 from Backend.models import Claim, Policy, User
 from Backend.schemas import ClaimCreate, ClaimUpdate, ClaimResponse
+from Backend.security import get_current_user, require_owner_or_admin
 
 router = APIRouter(tags=["Claims"], prefix="/claims")
 
@@ -33,11 +34,18 @@ def create_claim(claim: ClaimCreate, db: Session = Depends(get_db)):
 
 
 @router.put("/{id}", response_model=ClaimResponse)
-def update_claim(id: int, claim_update: ClaimUpdate, db: Session = Depends(get_db)):
+def update_claim(
+    id: int,
+    claim_update: ClaimUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     claim = db.query(Claim).filter(Claim.id == id).first()
 
     if not claim:
         raise HTTPException(status_code=404, detail="Claim not found")
+
+    require_owner_or_admin(current_user, claim.customer_id)
 
     update_data = claim_update.model_dump(exclude_unset=True)
 
@@ -51,11 +59,17 @@ def update_claim(id: int, claim_update: ClaimUpdate, db: Session = Depends(get_d
 
 
 @router.delete("/{id}")
-def delete_claim(id: int, db: Session = Depends(get_db)):
+def delete_claim(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     claim = db.query(Claim).filter(Claim.id == id).first()
 
     if not claim:
         raise HTTPException(status_code=404, detail="Claim not found")
+
+    require_owner_or_admin(current_user, claim.customer_id)
 
     db.delete(claim)
     db.commit()

@@ -8,6 +8,8 @@ from Backend.schemas import (
     DamageAssessmentUpdate,
     DamageAssessmentResponse,
 )
+from Backend.security import get_current_user, require_staff
+from Backend.models import User
 
 router = APIRouter(prefix="/damage-assessments", tags=["Damage Assessments"])
 
@@ -36,12 +38,16 @@ def create_damage_assessment(
 
 @router.put("/{id}", response_model=DamageAssessmentResponse)
 def update_damage_assessment(
-    id: int, assessment_update: DamageAssessmentUpdate, db: Session = Depends(get_db)
+    id: int,
+    assessment_update: DamageAssessmentUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     assessment = db.query(DamageAssessment).filter(DamageAssessment.id == id).first()
 
     if not assessment:
         raise HTTPException(status_code=404, detail="Damage assessment not found")
+    require_staff(current_user)
 
     update_data = assessment_update.model_dump(exclude_unset=True)
 
@@ -55,11 +61,16 @@ def update_damage_assessment(
 
 
 @router.delete("/{id}")
-def delete_damage_assessment(id: int, db: Session = Depends(get_db)):
+def delete_damage_assessment(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     assessment = db.query(DamageAssessment).filter(DamageAssessment.id == id).first()
 
     if not assessment:
         raise HTTPException(status_code=404, detail="Damage assessment not found")
+    require_staff(current_user)
 
     db.delete(assessment)
     db.commit()

@@ -4,6 +4,8 @@ from typing import List
 from Backend.database import get_db
 from Backend.models import ClaimPayment, Claim
 from Backend.schemas import ClaimPaymentCreate, ClaimPaymentUpdate, ClaimPaymentResponse
+from Backend.security import get_current_user, require_staff
+from Backend.models import User
 
 router = APIRouter(prefix="/claim-payments", tags=["Claim Payments"])
 
@@ -30,12 +32,16 @@ def create_claim_payment(payment: ClaimPaymentCreate, db: Session = Depends(get_
 
 @router.put("/{id}", response_model=ClaimPaymentResponse)
 def update_claim_payment(
-    id: int, payment_update: ClaimPaymentUpdate, db: Session = Depends(get_db)
+    id: int,
+    payment_update: ClaimPaymentUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     payment = db.query(ClaimPayment).filter(ClaimPayment.id == id).first()
 
     if not payment:
         raise HTTPException(status_code=404, detail="Claim payment not found")
+    require_staff(current_user)
 
     update_data = payment_update.model_dump(exclude_unset=True)
 
@@ -49,11 +55,16 @@ def update_claim_payment(
 
 
 @router.delete("/{id}")
-def delete_claim_payment(id: int, db: Session = Depends(get_db)):
+def delete_claim_payment(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     payment = db.query(ClaimPayment).filter(ClaimPayment.id == id).first()
 
     if not payment:
         raise HTTPException(status_code=404, detail="Claim payment not found")
+    require_staff(current_user)
 
     db.delete(payment)
     db.commit()

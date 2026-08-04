@@ -4,6 +4,8 @@ from typing import List
 from Backend.database import get_db
 from Backend.models import Vehicle, User
 from Backend.schemas import VehicleCreate, VehicleUpdate, VehicleResponse
+from Backend.security import get_current_user, require_owner_or_admin
+from Backend.models import User
 
 router = APIRouter(tags=["Vehicles"], prefix="/vehicles")
 
@@ -30,12 +32,17 @@ def create_vehicle(vehicle: VehicleCreate, db: Session = Depends(get_db)):
 
 @router.put("/{id}", response_model=VehicleResponse)
 def update_vehicle(
-    id: int, vehicle_update: VehicleUpdate, db: Session = Depends(get_db)
+    id: int,
+    vehicle_update: VehicleUpdate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     vehicle = db.query(Vehicle).filter(Vehicle.id == id).first()
 
     if not vehicle:
         raise HTTPException(status_code=404, detail="Vehicle not found")
+
+    require_owner_or_admin(current_user, vehicle.owner_id)
 
     update_data = vehicle_update.model_dump(exclude_unset=True)
 
@@ -49,11 +56,16 @@ def update_vehicle(
 
 
 @router.delete("/{id}")
-def delete_vehicle(id: int, db: Session = Depends(get_db)):
+def delete_vehicle(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
     vehicle = db.query(Vehicle).filter(Vehicle.id == id).first()
 
     if not vehicle:
         raise HTTPException(status_code=404, detail="Vehicle not found")
+    require_owner_or_admin(current_user, vehicle.owner_id)
 
     db.delete(vehicle)
     db.commit()

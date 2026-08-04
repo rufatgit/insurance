@@ -1,6 +1,7 @@
 import { useState } from "react";
 import BentoCard from "../components/ui/BentoCard";
 import Button from "../components/ui/Button";
+import { Link } from "react-router-dom";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -83,6 +84,13 @@ export default function Login() {
             Log in
           </Button>
         </form>
+
+        <p className="text-sm text-ink/60 text-center mt-5">
+          New here?{" "}
+          <Link to="/register" className="text-primary font-medium">
+            Create an account
+          </Link>
+        </p>
       </BentoCard>
     </div>
   );
