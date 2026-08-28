@@ -1,0 +1,39 @@
+services:
+  postgres-db:
+    image: postgres:18-alpine    #check what version your database is using locally
+    container_name: insurance-postgres-db
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: dbname
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql #Named Docker Volume
+      
+  backend:
+    build: ./backend
+    container_name: insurance-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://user:password@postgres-db:5432/dbname
+    volumes:
+      - ./backend:/app  #Bind Mount used here
+    depends_on:
+      - postgres-db
+
+  frontend:
+    build: ./frontend
+    container_name: insurance-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:   #Top-Level Named Docker Volume Registration
+
+
+

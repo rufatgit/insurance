@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, Numeric
 from sqlalchemy.orm import relationship
-from Backend.database import Base
+from database import Base
 
 # Example scenario: Employee X investigated Claim Y, found the customer 20% at fault, decided to approve
 

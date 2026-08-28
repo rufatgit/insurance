@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
 from sqlalchemy.orm import relationship
-from Backend.database import Base
+from database import Base
 from zoneinfo import ZoneInfo
 from datetime import datetime
 

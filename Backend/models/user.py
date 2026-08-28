@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Enum, DateTime
-from Backend.database import Base
+from database import Base
 from enum import Enum as PyEnum
 from zoneinfo import ZoneInfo
 from datetime import datetime

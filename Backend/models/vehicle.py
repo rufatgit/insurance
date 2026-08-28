@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, ForeignKey
-from Backend.database import Base
+from database import Base
 
 
 class Vehicle(Base):

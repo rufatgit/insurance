@@ -1,0 +1,23 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment Variables & Local Configs
+.env
+.env.local
+.env.*.local
+docker run -d --name insurance-container -p 8000:8000 --env-file .env insurance-backend-image:latest
+# Version Control & IDEs
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Logs & System Junk
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db

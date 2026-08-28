@@ -3,11 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List
 import uvicorn
-from Backend.database import engine, Base
-from Backend.models import User
-import Backend.models
+from database import engine, Base
+from models import User
+import models
 
-from Backend.routers import (
+from routers import (
     user,
     auth,
     vehicle,
@@ -22,7 +22,7 @@ from Backend.routers import (
 )
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI()
+app = FastAPI(title="Insurance Company")
 
 app.add_middleware(
     CORSMiddleware,
@@ -44,7 +44,7 @@ app.include_router(investigation.router)
 app.include_router(damage_assessment.router)
 app.include_router(claim_payment.router)
 
-Backend.models.Base.metadata.create_all(engine)
+models.Base.metadata.create_all(engine)
 
 
 @app.get("/")
@@ -53,4 +53,4 @@ def hello():
 
 
 if __name__ == "__main__":
-    uvicorn.run("Backend.main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)

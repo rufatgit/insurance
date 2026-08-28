@@ -1,14 +1,14 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
-from Backend.database import get_db
-from Backend.models import Investigation, Claim, Employee, User
-from Backend.schemas import (
+from database import get_db
+from models import Investigation, Claim, Employee, User
+from schemas import (
     InvestigationCreate,
     InvestigationUpdate,
     InvestigationResponse,
 )
-from Backend.security import get_current_user, require_staff
+from security import get_current_user, require_staff
 
 router = APIRouter(prefix="/investigations", tags=["Investigations"])
 

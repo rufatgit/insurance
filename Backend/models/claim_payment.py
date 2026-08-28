@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, Numeric, Date, Enum
 from sqlalchemy.orm import relationship
-from Backend.database import Base
+from database import Base
 from enum import Enum as PyEnum
 
 

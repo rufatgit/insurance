@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
-from Backend.database import get_db
-from Backend.models import ClaimPayment, Claim
-from Backend.schemas import ClaimPaymentCreate, ClaimPaymentUpdate, ClaimPaymentResponse
-from Backend.security import get_current_user, require_staff
-from Backend.models import User
+from database import get_db
+from models import ClaimPayment, Claim
+from schemas import ClaimPaymentCreate, ClaimPaymentUpdate, ClaimPaymentResponse
+from security import get_current_user, require_staff
+from models import User
 
 router = APIRouter(prefix="/claim-payments", tags=["Claim Payments"])
 

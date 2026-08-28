@@ -1,15 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
-from Backend.database import get_db
-from Backend.models import ClaimEvidence, Claim
-from Backend.schemas import (
+from database import get_db
+from models import ClaimEvidence, Claim
+from schemas import (
     ClaimEvidenceCreate,
     ClaimEvidenceUpdate,
     ClaimEvidenceResponse,
 )
-from Backend.security import get_current_user, require_staff
-from Backend.models import User
+from security import get_current_user, require_staff
+from models import User
 
 router = APIRouter(prefix="/claim-evidence", tags=["Claim Evidence"])
 

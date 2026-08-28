@@ -1,12 +1,12 @@
 from fastapi import APIRouter, HTTPException, Depends, status
 from sqlalchemy.orm import Session
-from Backend.database import get_db
+from database import get_db
 from datetime import date
-from Backend.models import User
-from Backend.schemas import UserCreate, UserResponse, UserUpdate
-from Backend.security import hash_password
+from models import User
+from schemas import UserCreate, UserResponse, UserUpdate
+from security import hash_password
 from typing import List
-from Backend.security import get_current_user, require_owner_or_admin
+from security import get_current_user, require_owner_or_admin
 
 router = APIRouter(tags=["Users"], prefix="/users")
 

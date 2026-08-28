@@ -4,7 +4,7 @@ from jose import jwt, JWTError
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
-from Backend.database import get_db
+from database import get_db
 from fastapi import HTTPException, status as http_status
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")

@@ -1,10 +1,10 @@
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 from typing import List
-from Backend.database import get_db
-from Backend.models import Policy, User, Vehicle, InsuranceProduct
-from Backend.schemas import PolicyCreate, PolicyUpdate, PolicyResponse
-from Backend.security import get_current_user, require_owner_or_admin
+from database import get_db
+from models import Policy, User, Vehicle, InsuranceProduct
+from schemas import PolicyCreate, PolicyUpdate, PolicyResponse
+from security import get_current_user, require_owner_or_admin
 
 router = APIRouter(tags=["Policies"], prefix="/policies")
 

@@ -1,11 +1,11 @@
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 from typing import List
-from Backend.database import get_db
-from Backend.models import Vehicle, User
-from Backend.schemas import VehicleCreate, VehicleUpdate, VehicleResponse
-from Backend.security import get_current_user, require_owner_or_admin
-from Backend.models import User
+from database import get_db
+from models import Vehicle, User
+from schemas import VehicleCreate, VehicleUpdate, VehicleResponse
+from security import get_current_user, require_owner_or_admin
+from models import User
 
 router = APIRouter(tags=["Vehicles"], prefix="/vehicles")
 

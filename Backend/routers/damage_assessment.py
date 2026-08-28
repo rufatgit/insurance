@@ -1,15 +1,15 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
-from Backend.database import get_db
-from Backend.models import DamageAssessment, Claim
-from Backend.schemas import (
+from database import get_db
+from models import DamageAssessment, Claim
+from schemas import (
     DamageAssessmentCreate,
     DamageAssessmentUpdate,
     DamageAssessmentResponse,
 )
-from Backend.security import get_current_user, require_staff
-from Backend.models import User
+from security import get_current_user, require_staff
+from models import User
 
 router = APIRouter(prefix="/damage-assessments", tags=["Damage Assessments"])
 

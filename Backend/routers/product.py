@@ -1,11 +1,11 @@
 from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 from typing import List
-from Backend.database import get_db
-from Backend.models import InsuranceProduct
-from Backend.schemas import ProductCreate, ProductUpdate, ProductResponse
-from Backend.security import get_current_user
-from Backend.models import User
+from database import get_db
+from models import InsuranceProduct
+from schemas import ProductCreate, ProductUpdate, ProductResponse
+from security import get_current_user
+from models import User
 
 router = APIRouter(tags=["Insurance Products"], prefix="/products")
 
